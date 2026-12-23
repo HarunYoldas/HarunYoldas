@@ -59,6 +59,8 @@ css+=f'@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.s0{
 label='Metro map of the H1 Harun Yoldaş line. Stations: '+', '.join(s[1] for s in STOPS)+'. Next stop: under construction.'
 svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{label}"><style>{css}</style><defs>{B.defs()}{S.defs()}</defs>{o}</svg>'
 open(os.path.join(K,'..','assets','h1-line.svg'),'w',encoding='utf-8').write(svg)
+# 1px strip that keeps both columns as wide as the map while the stories are closed
+open(os.path.join(K,'..','assets','spacer.svg'),'w').write('<svg xmlns="http://www.w3.org/2000/svg" width="440" height="1"/>')
 # README stories come from the same text
 url={'BogaziciBuddy':'https://bogazicibuddy.com'}
 r=f'<img src="assets/h1-line.svg" width="100%" alt="{label}">\n\n'
@@ -67,7 +69,7 @@ r+='<table>\n'
 for i,s in enumerate(STOPS):
     n=s[1]
     if i%2==0: r+='<tr>\n'
-    r+=f'<td width="50%" valign="top">\n<details>\n<summary><b>{n}</b><br>{s[5]}</summary>\n<br>\n{s[6]}\n'
+    r+=f'<td width="50%" valign="top">\n<img src="assets/spacer.svg" width="440" height="1" align="left" alt="">\n<details>\n<summary><b>{n}</b><br>{s[5]}</summary>\n<br>\n{s[6]}\n'
     if n in url: r+=f'<br><br><a href="{url[n]}">{url[n].split("//")[1]}</a>\n'
     r+='</details>\n</td>\n'
     if i%2: r+='</tr>\n'

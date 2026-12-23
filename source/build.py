@@ -10,7 +10,7 @@ STOPS=[
  (250,'Odak','attention bouncer','KT','#8F3FD1','A bouncer for my own attention',
   'Eight focus tools used to share this job. Odak replaced them on PC, phone and tablet. It rarely says no. It makes you wait at the door, long enough to remember what you came for.'),
  (402,'Jarvis','on a $10 watch','JV','#C4570A','The assistant that calls you',
-  'Jarvis speaks through a $10 knockoff smartwatch from China. If I wake up and scroll in bed, it calls, threatens me, and has Odak take my phone hostage for an hour. The calls are real. The hostage-taking is still in training.'),
+  'Jarvis speaks through a $10 knockoff smartwatch from China. If I wake up and scroll in bed, it calls, threatens me, and has Odak take all of my devices hostage for an hour.'),
  (578,'Thermal Printer','second life for a printer','PY','#2F6A9E','The printer that got a second life',
   'It was a gift from China. Its maker had dropped the software, so it sat in its box, brand new and unusable. I reverse-engineered how it talks and wrote it a new app.')]
 END=(760,'Next stop','under construction')
@@ -62,9 +62,14 @@ open(os.path.join(K,'..','assets','h1-line.svg'),'w',encoding='utf-8').write(svg
 # README stories come from the same text
 url={'BogaziciBuddy':'https://bogazicibuddy.com'}
 r=f'<img src="assets/h1-line.svg" width="100%" alt="{label}">\n\n'
-for s in STOPS:
-    n=s[1]; r+=f'<details>\n<summary><b>{n}</b>: {s[5][0].lower()+s[5][1:]}</summary>\n<br>\n\n{s[6]}\n'
-    if n in url: r+=f'\n[{url[n].split("//")[1]}]({url[n]})\n'
-    r+='\n</details>\n\n'
-r+='Student at Boğaziçi University, Istanbul. Get on at [LinkedIn](https://linkedin.com/in/harunyoldas/).\n'
+# 2 x 2 grid of stations; each one opens to its story
+r+='<table>\n'
+for i,s in enumerate(STOPS):
+    n=s[1]
+    if i%2==0: r+='<tr>\n'
+    r+=f'<td width="50%" valign="top">\n<details>\n<summary><b>{n}</b><br>{s[5]}</summary>\n<br>\n{s[6]}\n'
+    if n in url: r+=f'<br><br><a href="{url[n]}">{url[n].split("//")[1]}</a>\n'
+    r+='</details>\n</td>\n'
+    if i%2: r+='</tr>\n'
+r+='</table>\n'
 open(os.path.join(K,'..','README.md'),'w',encoding='utf-8',newline='\n').write(r)

@@ -69,9 +69,12 @@ r+='<table>\n'
 for i,s in enumerate(STOPS):
     n=s[1]
     if i%2==0: r+='<tr>\n'
-    r+=f'<td width="50%" valign="top">\n<img src="assets/spacer.svg" width="440" height="1" align="left" alt="">\n<details>\n<summary><b>{n}</b><br>{s[5]}</summary>\n<br>\n{s[6]}\n'
+    r+=f'<td width="50%" valign="top">\n<details>\n<summary><b>{n}</b><br>{s[5]}</summary>\n<br>\n{s[6]}\n'
     if n in url: r+=f'<br><br><a href="{url[n]}">{url[n].split("//")[1]}</a>\n'
-    r+='</details>\n</td>\n'
+    r+='</details>\n'
+    # the empty list only indents the strip, so it never overflows the cell
+    if i==0: r+='<ul><img src="assets/spacer.svg" width="440" height="1" align="left" alt=""></ul>\n'
+    r+='</td>\n'
     if i%2: r+='</tr>\n'
 r+='</table>\n'
 open(os.path.join(K,'..','README.md'),'w',encoding='utf-8',newline='\n').write(r)

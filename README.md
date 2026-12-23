@@ -9,7 +9,7 @@
 It began as a web of crowded WhatsApp groups. Now it is one site for campus life: homes and flatmates, second-hand finds, lost student cards, and a forum where students and alumni talk.
 <br><br><a href="https://bogazicibuddy.com">bogazicibuddy.com</a>
 </details>
-<ul><img src="assets/spacer.svg" width="440" height="1" align="left" alt=""></ul>
+<ul><img src="assets/spacer.svg" width="600" height="1" align="left" alt=""></ul>
 </td>
 <td width="50%" valign="top">
 <details>
@@ -26,6 +26,7 @@ Eight focus tools used to share this job. Odak replaced them on PC, phone and ta
 <br>
 Jarvis speaks through a $10 knockoff smartwatch from China. If I wake up and scroll in bed, it calls, threatens me, and has Odak take all of my devices hostage for an hour.
 </details>
+<ul><img src="assets/spacer.svg" width="600" height="1" align="left" alt=""></ul>
 </td>
 <td width="50%" valign="top">
 <details>

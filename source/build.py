@@ -60,7 +60,7 @@ label='Metro map of the H1 Harun Yoldaş line. Stations: '+', '.join(s[1] for s 
 svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{label}"><style>{css}</style><defs>{B.defs()}{S.defs()}</defs>{o}</svg>'
 open(os.path.join(K,'..','assets','h1-line.svg'),'w',encoding='utf-8').write(svg)
 # 1px strip that keeps both columns as wide as the map while the stories are closed
-open(os.path.join(K,'..','assets','spacer.svg'),'w').write('<svg xmlns="http://www.w3.org/2000/svg" width="440" height="1"/>')
+open(os.path.join(K,'..','assets','spacer.svg'),'w').write('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="1"/>')
 # README stories come from the same text
 url={'BogaziciBuddy':'https://bogazicibuddy.com'}
 r=f'<img src="assets/h1-line.svg" width="100%" alt="{label}">\n\n'
@@ -73,7 +73,7 @@ for i,s in enumerate(STOPS):
     if n in url: r+=f'<br><br><a href="{url[n]}">{url[n].split("//")[1]}</a>\n'
     r+='</details>\n'
     # the empty list only indents the strip, so it never overflows the cell
-    if i==0: r+='<ul><img src="assets/spacer.svg" width="440" height="1" align="left" alt=""></ul>\n'
+    if i%2==0: r+='<ul><img src="assets/spacer.svg" width="600" height="1" align="left" alt=""></ul>\n'
     r+='</td>\n'
     if i%2: r+='</tr>\n'
 r+='</table>\n'

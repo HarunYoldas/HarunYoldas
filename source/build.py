@@ -55,6 +55,8 @@ for i,s in enumerate(STOPS):
     o+=f'<g class="s n{i}">{b}</g>'
     css+=f'.n{i}{{animation-name:n{i}}}@keyframes n{i}{{0%,{pc(e+.4)}{{opacity:0}}{pc(e+.8)},{pc(a+LEG-.8)}{{opacity:1}}{pc(a+LEG-.4)},100%{{opacity:0}}}}'
 css=f'.s{{opacity:0;animation:p0 {T}s linear infinite}}'+css
+# start part-way into the first dwell, so the train leaves after 5 s; later stops keep the full dwell
+css+=f'.s,.t,.f{{animation-delay:-{DW-5}s}}'
 css+=f'@media (prefers-reduced-motion:reduce){{*{{animation:none!important}}.s0{{opacity:1}}.t{{transform:translateX({STOPS[0][0]}px)}}}}'
 label='Metro map of the H1 Harun Yoldaş line. Stations: '+', '.join(s[1] for s in STOPS)+'. Next stop: under construction.'
 svg=f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" role="img" aria-label="{label}"><style>{css}</style><defs>{B.defs()}{S.defs()}</defs>{o}</svg>'
